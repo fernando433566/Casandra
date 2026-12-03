@@ -1,0 +1,38 @@
+# Casandra — panel de control.
+# Las claves van AQUÍ, en tu docker-compose.yml (nunca dentro de la imagen ni del Dockerfile).
+# Protege este archivo: chmod 600 docker-compose.yml
+services:
+  casandra:
+    image: ghcr.io/fernando433566/casandra:latest   # o «build: .» para compilarla tú
+    container_name: casandra
+    restart: unless-stopped
+    ports:
+      - "8090:8080"
+    environment:
+      TZ: Etc/UTC                     # tu zona horaria, p. ej. Europe/Madrid
+
+      # ── Panel ──
+      PANEL_NAME: Casandra
+      PANEL_OWNER: ""                  # nombre para el saludo ("Buenas tardes, …")
+      PANEL_USER: ""                   # usuario y contraseña opcionales (HTTP Basic)
+      PANEL_PASSWORD: ""
+
+      # ── Home Assistant ── (también da la música de Music Assistant, el tiempo y Assist)
+      HA_URL: http://IP-DEL-SERVIDOR:8123
+      HA_TOKEN: "pon-aqui-tu-token-de-larga-duracion"   # Perfil → Seguridad → Tokens de acceso de larga duración
+      # WEATHER_ENTITY: weather.forecast_casa             # opcional: entidad del tiempo para la previsión
+
+      # ── pi-web ── (no necesita clave)
+      PIWEB_URL: http://IP-DEL-SERVIDOR:8504
+
+      # ── OmniRoute ──
+      OMNIROUTE_URL: http://IP-DEL-SERVIDOR:20128
+      OMNIROUTE_TOKEN: "pon-aqui-tu-token-de-omniroute" # Settings → Access Tokens, alcance "read"
+
+      # URLs que abren los botones "Abrir ↗" (por defecto, las de arriba)
+      # HA_PUBLIC_URL: ""
+      # PIWEB_PUBLIC_URL: ""
+      # OMNIROUTE_PUBLIC_URL: ""
+    volumes:
+      # Opcional: lista de contenedores del host (solo lectura).
+      - /var/run/docker.sock:/var/run/docker.sock:ro

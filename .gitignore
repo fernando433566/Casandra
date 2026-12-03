@@ -1,0 +1,19 @@
+# Claves y configuración local (las claves solo van en tu docker-compose.yml)
+.env
+.env.*
+*.txt
+!public/fonts/LICENSE.txt
+
+# Material personal de trabajo
+*.mp4
+*.jpg
+/*.png
+/*.svg
+
+# Compilaciones
+public/*.apk
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+node_modules/

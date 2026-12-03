@@ -1,0 +1,12 @@
+.git
+.env
+.env.*
+*.mp4
+*.jpg
+/*.png
+/*.svg
+README.md
+*.txt
+!public/fonts/LICENSE.txt
+android/
+docker-compose*.yml

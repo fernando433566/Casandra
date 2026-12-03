@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="day" class="boot">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#A9DFF7" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Casandra</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/shantell.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-assist="idle">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Sin filtros de desplazamiento: Firefox los rasteriza sin suavizado y partía los trazos
+           en escalones de 1–2 px. El aire "a mano" viene de las formas, la mancha y la tipografía. -->
+      <symbol id="knot" viewBox="0 0 256 256">
+        <path d="M120.8 94.3 C231.6 34.7 80.3 -3.0 135.2 94.3 A34.4 34.4 0 0 1 157.8 110.8 C248.7 197.7 237.8 42.2 162.3 124.4 A34.4 34.4 0 0 1 153.6 151.0 C99.0 264.4 243.6 206.0 142.0 159.5 A34.4 34.4 0 0 1 114.0 159.5 C-10.6 142.6 89.6 262.0 102.4 151.0 A34.4 34.4 0 0 1 93.7 124.4 C71.3 0.7 -11.3 132.9 98.2 110.8 A34.4 34.4 0 0 1 120.8 94.3Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Formas orgánicas de fondo -->
+  <div class="bg-shapes" aria-hidden="true">
+    <span class="shape s1"></span><span class="shape s2"></span><span class="shape s3"></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Inicio">
+      <span class="logo" aria-hidden="true">
+        <svg class="logo-svg" viewBox="0 0 256 256">
+          <path class="knot knot-back" pathLength="1" d="M120.8 94.3 C231.6 34.7 80.3 -3.0 135.2 94.3 A34.4 34.4 0 0 1 157.8 110.8 C248.7 197.7 237.8 42.2 162.3 124.4 A34.4 34.4 0 0 1 153.6 151.0 C99.0 264.4 243.6 206.0 142.0 159.5 A34.4 34.4 0 0 1 114.0 159.5 C-10.6 142.6 89.6 262.0 102.4 151.0 A34.4 34.4 0 0 1 93.7 124.4 C71.3 0.7 -11.3 132.9 98.2 110.8 A34.4 34.4 0 0 1 120.8 94.3Z" />
+          <path class="knot knot-front" pathLength="1" d="M120.8 94.3 C231.6 34.7 80.3 -3.0 135.2 94.3 A34.4 34.4 0 0 1 157.8 110.8 C248.7 197.7 237.8 42.2 162.3 124.4 A34.4 34.4 0 0 1 153.6 151.0 C99.0 264.4 243.6 206.0 142.0 159.5 A34.4 34.4 0 0 1 114.0 159.5 C-10.6 142.6 89.6 262.0 102.4 151.0 A34.4 34.4 0 0 1 93.7 124.4 C71.3 0.7 -11.3 132.9 98.2 110.8 A34.4 34.4 0 0 1 120.8 94.3Z" />
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name" id="brand-name">Casandra</span>
+        <span class="assist-label" id="assist-label"></span>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span class="pill" id="overall-pill"><span class="dot"></span><span id="overall-text">Conectando…</span></span>
+      <time class="clock" id="clock">--:--</time>
+      <button class="icon-btn" id="open-settings" aria-label="Ajustes" title="Ajustes">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g>
+          <path class="line" d="M24 6 l3 5 6-1 1 6 5 3 -3 5 3 5 -5 3 -1 6 -6 -1 -3 5 -3 -5 -6 1 -1 -6 -5 -3 3 -5 -3 -5 5 -3 1 -6 6 1z" />
+          <circle class="line fill" cx="24" cy="24" r="6" />
+        </g></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="desk">
+    <!-- ───────── Escena principal ───────── -->
+    <section class="hero card">
+      <div class="hero-head">
+        <p class="eyebrow" id="today">—</p>
+        <h1 id="greeting">Hola</h1>
+        <svg class="squiggle" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M4,10 C40,4 70,14 110,8 C150,2 190,14 230,8 C260,4 280,9 296,7" />
+        </svg>
+      </div>
+
+      <div class="assist-bubble" id="assist-bubble" hidden>
+        <p class="answer" id="assist-answer"></p>
+      </div>
+      <p class="hero-status" id="hero-status">Echando un vistazo a la casa…</p>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 520 300" class="scene">
+          <g class="stars">
+            <path d="M60,40 l0,10 M55,45 l10,0" /><path d="M150,22 l0,8 M146,26 l8,0" /><path d="M392,30 l0,8 M388,34 l8,0" />
+            <circle cx="105" cy="78" r="2.5" /><circle cx="300" cy="22" r="2" /><circle cx="440" cy="96" r="2.5" />
+          </g>
+          <g class="orb">
+            <circle class="orb-body" cx="462" cy="52" r="20" />
+            <circle class="orb-cut" cx="472" cy="44" r="17" />
+          </g>
+          <g id="scene-slot"></g>
+          <!-- Música: vinilo con la portada y brazo de tocadiscos -->
+          <g id="music-layer" class="music-layer">
+            <defs>
+              <mask id="vinyl-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="520" height="300">
+                <circle cx="260" cy="148" r="126" fill="#fff" /><circle cx="260" cy="148" r="9" fill="#000" />
+              </mask>
+            </defs>
+            <ellipse class="platter-shadow" cx="260" cy="286" rx="130" ry="9" />
+            <g id="disc-flip" class="disc-flip">
+              <g class="disc-spin">
+                <g mask="url(#vinyl-mask)">
+                  <circle class="vinyl-base" cx="260" cy="148" r="126" />
+                  <image id="vinyl-art" x="134" y="22" width="252" height="252" preserveAspectRatio="xMidYMid slice" />
+                  <g class="grooves"><circle cx="260" cy="148" r="120" /><circle cx="260" cy="148" r="111" /><circle cx="260" cy="148" r="102" /><circle cx="260" cy="148" r="93" /><circle cx="260" cy="148" r="84" /><circle cx="260" cy="148" r="76" /><circle cx="260" cy="148" r="67" /><circle cx="260" cy="148" r="58" /><circle cx="260" cy="148" r="49" /></g>
+                  <path class="vinyl-mark" d="M260,37 A111,111 0 0,1 354,89" />
+                </g>
+                <circle class="vinyl-edge" cx="260" cy="148" r="126" />
+                <circle class="vinyl-hole" cx="260" cy="148" r="9" />
+              </g>
+              <!-- Reflejo de luz: no gira con el vinilo (como en uno real), pero sí da la vuelta con él -->
+              <path class="vinyl-sheen" d="M166,69 A123,123 0 0,1 234,28" />
+            </g>
+            <g id="tonearm" class="tonearm" transform="translate(398 71) rotate(-1)">
+              <rect class="arm-weight" x="-10" y="-38" width="20" height="22" rx="5" />
+              <path class="arm-outline" d="M0,-18 V138" /><path class="arm" d="M0,-18 V138" />
+              <rect class="arm-head" x="-8" y="134" width="16" height="24" rx="4" />
+              <circle class="arm-base" r="16" /><circle class="arm-pivot" r="5" />
+            </g>
+          </g>
+          <!-- Escucha de Assist: onda de sonido que reacciona como si recibiera la voz -->
+          <g id="listen-layer" class="listen-layer">
+            <path class="listen-blob" d="M260.0,64.3 C288.6,65.0 316.6,83.7 331.5,108.7 C346.3,133.7 351.2,170.8 337.5,194.8 C323.8,218.7 288.4,234.5 260.0,233.7 C231.6,233.0 204.2,215.5 189.3,190.8 C174.4,166.2 168.8,129.4 182.4,105.2 C195.9,80.9 231.4,63.6 260.0,64.3Z">
+              <animate attributeName="d" dur="5s" repeatCount="indefinite" values="M260.0,64.3 C288.6,65.0 316.6,83.7 331.5,108.7 C346.3,133.7 351.2,170.8 337.5,194.8 C323.8,218.7 288.4,234.5 260.0,233.7 C231.6,233.0 204.2,215.5 189.3,190.8 C174.4,166.2 168.8,129.4 182.4,105.2 C195.9,80.9 231.4,63.6 260.0,64.3Z;M260.0,59.1 C291.1,59.2 324.0,76.1 340.9,103.3 C357.9,130.5 364.0,174.6 348.5,201.1 C333.0,227.5 292.3,242.1 260.0,241.2 C227.7,240.2 195.8,222.6 180.2,196.1 C164.5,169.6 163.2,129.2 178.5,103.0 C193.8,76.7 228.9,59.1 260.0,59.1Z;M260.0,64.3 C288.6,65.0 316.6,83.7 331.5,108.7 C346.3,133.7 351.2,170.8 337.5,194.8 C323.8,218.7 288.4,234.5 260.0,233.7 C231.6,233.0 204.2,215.5 189.3,190.8 C174.4,166.2 168.8,129.4 182.4,105.2 C195.9,80.9 231.4,63.6 260.0,64.3Z" />
+            </path>
+            <path class="wave wave-echo" id="wave-echo" d="M60,150 L460,150" />
+            <path class="wave" id="wave" d="M60,150 L460,150" />
+          </g>
+        </svg>
+        <p class="scene-caption" id="scene-caption">Organizando ideas</p>
+      </div>
+
+      <ul class="hero-stats" id="hero-stats"></ul>
+    </section>
+
+    <!-- ───────── Hogar ───────── -->
+    <section class="card" id="card-ha">
+      <header class="card-head">
+        <svg class="doodle" viewBox="0 0 64 48" aria-hidden="true"><g>
+          <circle class="sun" cx="48" cy="13" r="8" />
+          <path class="line fill-soft" d="M10,42 V22 L28,8 L46,22 V42 Z" />
+          <path class="line" d="M23,42 V31 h10 V42" />
+          <path class="line" d="M4,42 C20,41 44,43 60,42" />
+        </g></svg>
+        <div class="head-text"><h2>Hogar</h2><p class="sub" id="ha-sub">Home Assistant</p></div>
+        <a class="open" id="ha-link" target="_blank" rel="noopener">Abrir ↗</a>
+      </header>
+      <div class="card-body" id="ha-body"><div class="loading"></div></div>
+    </section>
+
+    <!-- ───────── Modelos ───────── -->
+    <section class="card" id="card-omni">
+      <header class="card-head">
+        <svg class="doodle" viewBox="0 0 64 48" aria-hidden="true"><g>
+          <path class="line route" pathLength="1" d="M8,36 C18,36 18,12 30,12 C42,12 38,36 50,32 C56,30 58,22 58,16" />
+          <circle class="node" cx="8" cy="36" r="5" /><circle class="node" cx="30" cy="12" r="4" /><circle class="node" cx="58" cy="14" r="5" />
+        </g></svg>
+        <div class="head-text"><h2>Modelos</h2><p class="sub" id="omni-sub">OmniRoute</p></div>
+        <a class="open" id="omni-link" target="_blank" rel="noopener">Abrir ↗</a>
+      </header>
+      <div class="card-body" id="omni-body"><div class="loading"></div></div>
+    </section>
+
+    <!-- ───────── Agentes ───────── -->
+    <section class="card" id="card-pi">
+      <header class="card-head">
+        <svg class="doodle" viewBox="0 0 64 48" aria-hidden="true"><g>
+          <rect class="line fill-soft" x="6" y="6" width="52" height="36" rx="6" />
+          <path class="line" d="M6,15 H58" /><path class="line" d="M14,24 l6,5 l-6,5" /><path class="line cursor" d="M25,34 h10" />
+        </g></svg>
+        <div class="head-text"><h2>Agentes</h2><p class="sub" id="pi-sub">pi-web</p></div>
+        <a class="open" id="pi-link" target="_blank" rel="noopener">Abrir ↗</a>
+      </header>
+      <div class="card-body" id="pi-body"><div class="loading"></div></div>
+    </section>
+
+    <!-- ───────── Máquina ───────── -->
+    <section class="card" id="card-sys">
+      <header class="card-head">
+        <svg class="doodle" viewBox="0 0 64 48" aria-hidden="true"><g>
+          <rect class="line fill-soft" x="10" y="6" width="44" height="16" rx="4" /><rect class="line fill-soft" x="10" y="26" width="44" height="16" rx="4" />
+          <circle class="led" cx="46" cy="14" r="2.5" /><circle class="led l2" cx="46" cy="34" r="2.5" />
+          <path class="line" d="M17,14 h14 M17,34 h14" />
+        </g></svg>
+        <div class="head-text"><h2>Máquina</h2><p class="sub" id="sys-sub">Raspberry Pi</p></div>
+      </header>
+      <div class="card-body" id="sys-body"><div class="loading"></div></div>
+    </section>
+  </main>
+
+  <!-- ───────── Ajustes ───────── -->
+  <dialog class="settings" id="settings">
+    <form method="dialog">
+      <header class="settings-head">
+        <h2>Ajustes</h2>
+        <button class="icon-btn close" value="close" aria-label="Cerrar">✕</button>
+      </header>
+
+      <label class="switch-row">
+        <span>
+          <b>Colores según la hora del día</b>
+          <small>Una paleta para el día, otra para la tarde y otra para la noche. La de la noche solo se usa con la luz de esta habitación apagada.</small>
+        </span>
+        <input type="checkbox" id="set-auto" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+      <p class="phase-info" id="phase-info"></p>
+
+      <div class="field" id="field-source">
+        <b>¿Cómo sé que atardece?</b>
+        <small>Con el sol según Home Assistant, o con la luz real que entra en la habitación.</small>
+        <div class="segmented two" role="radiogroup">
+          <label><input type="radio" name="source" value="sun" /><span>Con el sol</span></label>
+          <label><input type="radio" name="source" value="lux" /><span>Con la luminosidad</span></label>
+        </div>
+      </div>
+
+      <div class="field" id="field-lux">
+        <b>Sensor de luminosidad</b>
+        <small>Si no hay lectura (sensor desconectado), uso el sol mientras tanto.</small>
+        <select id="set-lux"></select>
+        <div class="range-row"><span>Atardecer por debajo de</span><output id="out-evening"></output></div>
+        <input type="range" id="set-evening" min="0" max="100" step="1" />
+        <div class="range-row"><span>Noche por debajo de</span><output id="out-night"></output></div>
+        <input type="range" id="set-night" min="0" max="100" step="1" />
+        <p class="lux-now" id="lux-now"></p>
+      </div>
+
+      <div class="field" id="field-room">
+        <b>Luz de esta habitación</b>
+        <small>Cada tablet guarda la suya. De noche, si está encendida, se queda en tonos de atardecer.</small>
+        <select id="set-room"><option value="">Ninguna: solo la hora</option></select>
+      </div>
+
+      <div class="field" id="field-palettes">
+        <b>Apariencia</b>
+        <small>Toca una muestra para elegir la paleta de cada momento.</small>
+        <div id="palette-rows"></div>
+      </div>
+
+      <label class="switch-row">
+        <span>
+          <b>Efectos ligeros</b>
+          <small>Menos efectos de trazo y movimiento de fondo, para tablets antiguas o lentas.</small>
+        </span>
+        <input type="checkbox" id="set-lite" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <div class="field app-field" id="field-getapp" hidden>
+        <b>¿Es una tablet Android?</b>
+        <small>Con la app, Casandra va a pantalla completa, mantiene la pantalla encendida, arranca sola al encender la tablet y baja el brillo de noche. Funciona desde Android 6.</small>
+        <div class="app-buttons"><a class="pill-btn" href="https://github.com/fernando433566/Casandra/releases/latest/download/casandra.apk">Descargar la app (APK)</a></div>
+      </div>
+
+      <div class="field app-field" id="field-app" hidden>
+        <b>Esta tablet</b>
+        <label class="switch-row">
+          <span>Bajar el brillo de noche<small>Con la luz de la habitación apagada.</small></span>
+          <input type="checkbox" id="set-dim" />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <label class="switch-row">
+          <span>Usar como pantalla de inicio<small>Casandra se abre sola al encender la tablet y al pulsar Inicio.</small></span>
+          <input type="checkbox" id="set-launcher" />
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <div class="app-buttons">
+          <button type="button" class="pill-btn" id="app-url">Cambiar dirección del panel</button>
+          <button type="button" class="pill-btn" id="app-exit">Salir de la app</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/main.js" type="module"></script>
+</body>
+</html>

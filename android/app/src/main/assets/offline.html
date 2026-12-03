@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #a9dff7; color: #0b3558; font-family: sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; text-align: center; }
+  .b { width: 160px; height: 150px; margin: 0 auto 24px; background: #9adaf6; border: 3px solid #0b3558;
+       border-radius: 47% 53% 41% 59% / 55% 44% 56% 45%; animation: m 6s ease-in-out infinite; }
+  h1 { font-weight: 500; font-size: 28px; margin: 0 0 8px; }
+  p { margin: 0; opacity: .75; }
+  @keyframes m { 50% { border-radius: 58% 42% 52% 48% / 46% 57% 43% 54%; transform: scale(1.06) rotate(6deg); } }
+</style></head>
+<body><div><div class="b"></div><h1>Buscando a Casandra…</h1><p>No encuentro el panel en <b id="u"></b>.<br>Vuelvo a intentarlo en unos segundos.</p></div>
+<script>document.getElementById("u").textContent = decodeURIComponent(location.hash.slice(1));</script>
+</body></html>
