@@ -1,6 +1,6 @@
 // Casandra — Panel de ajustes (⚙).
 import { $, esc, fmt } from "./core.js";
-import { saveSettings, settings, state } from "./state.js";
+import { applyUiScale, saveSettings, settings, state } from "./state.js";
 import { PALETTES, PHASE_NAME, applyTheme, dayPhase, luxToSlider, resetLuxPhase, roomLight, sliderToLux } from "./theme.js";
 
 // ───────── panel de ajustes ─────────
@@ -37,6 +37,8 @@ function renderSettings() {
   $("out-evening").textContent = `${settings.eveningLux} lx`;
   $("out-night").textContent = `${settings.nightLux} lx`;
   renderPalettes();
+  document.querySelectorAll('input[name="scale"]').forEach((r) => (r.checked = Number(r.value) === Number(settings.uiScale)));
+  renderScaleInfo();
   $("set-lite").checked = !!settings.lite;
   const app = window.CasandraApp;
   $("field-app").hidden = !app;
@@ -110,3 +112,14 @@ $("app-exit").addEventListener("click", () => { try { window.CasandraApp.exit();
 
 // Si el tema cambia con el panel abierto, se actualiza el texto de la fase
 document.addEventListener("casandra:theme", () => { if ($("settings").open) renderPhaseInfo(); });
+
+// Tamaño de la interfaz
+function renderScaleInfo() {
+  $("scale-info").textContent = `Ahora la pantalla equivale a ${Math.round(innerWidth)} × ${Math.round(innerHeight)} puntos.` +
+    (innerWidth >= 1080 && innerWidth > innerHeight ? " Cabe el diseño de 3 columnas." : " Por debajo de 1080 de ancho se usa el diseño apilado.");
+}
+document.querySelectorAll('input[name="scale"]').forEach((r) => r.addEventListener("change", () => {
+  settings.uiScale = Number(r.value); saveSettings(); applyUiScale();
+  setTimeout(renderScaleInfo, 300); // la pantalla tarda un instante en recolocarse
+}));
+addEventListener("resize", () => { if ($("settings").open) renderScaleInfo(); });

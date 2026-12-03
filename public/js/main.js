@@ -5,12 +5,11 @@ import { renderHA } from "./cards/home.js";
 import { renderSys } from "./cards/machine.js";
 import { renderOmni } from "./cards/models.js";
 import { $, api, setLink } from "./core.js";
-import { PHRASE_EVERY, nextPhrase, renderOverview, showTransient, tickClock } from "./hero.js";
+import { PHRASE_EVERY, nextPhrase, renderOverview, showNewScene, showTransient, tickClock } from "./hero.js";
 import { onMusic } from "./music.js";
 import { phraseCtx, state, ui } from "./state.js";
 import { applyTheme } from "./theme.js";
 import { eventPhrase } from "./phrases.js";
-import { pickScene } from "./scenes.js";
 import "./settings-panel.js"; // registra el panel de ajustes (⚙)
 
 // ───────── datos y tiempo real ─────────
@@ -58,11 +57,7 @@ function every(fn, ms) {
 
 (async function init() {
   // Escena de este arranque: una que no haya salido todavía
-  const scene = pickScene();
-  $("scene-slot").innerHTML = scene.svg;
-  document.body.classList.toggle("hide-orb", !!scene.hideOrb);
-  ui.baseCaption = scene.captions[Math.floor(Math.random() * scene.captions.length)];
-  $("scene-caption").textContent = ui.baseCaption;
+  showNewScene();
   applyTheme();
   state.config = await api("/api/config").catch(() => ({}));
   if (state.config.name) { document.title = state.config.name; $("brand-name").textContent = state.config.name; }
@@ -80,6 +75,14 @@ function every(fn, ms) {
   connectEvents();
   // Vigilante: si el canal en vivo lleva un rato mudo (sin latidos), se reabre
   setInterval(() => { if (Date.now() - lastSse > 50_000) connectEvents(); }, 10_000);
+  // Al encender la pantalla, escena nueva: la app Android avisa con «casandra:wake»; en un
+  // navegador normal se usa la vuelta a la vista tras más de un minuto oculta.
+  window.addEventListener("casandra:wake", () => showNewScene({ animate: true }));
+  let hiddenAt = 0;
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (!window.CasandraApp && hiddenAt && Date.now() - hiddenAt > 60_000) showNewScene({ animate: true });
+  });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) return;
     loadHA(); loadSys();

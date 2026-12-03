@@ -2,7 +2,11 @@ package dev.casandra.panel;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.KeyguardManager;
+import android.content.BroadcastReceiver;
 import android.content.ComponentName;
+import android.content.Context;
+import android.content.IntentFilter;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -38,6 +42,14 @@ public class MainActivity extends Activity {
     private WebView web;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private boolean offline = false;
+    // La pantalla se ha apagado desde la última vez que se vio el panel: al volver, escena nueva
+    private boolean screenWasOff = false;
+    private final BroadcastReceiver screenOff = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            screenWasOff = true;
+        }
+    };
     private final Runnable retry = this::loadPanel;
 
     @Override
@@ -46,6 +58,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON
                 | WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED
                 | WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON);
+        dismissLockScreen();
 
         web = new WebView(this);
         web.setBackgroundColor(0xFFA9DFF7);
@@ -60,7 +73,7 @@ public class MainActivity extends Activity {
         s.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         s.setUseWideViewPort(true);
         s.setLoadWithOverviewMode(true);
-        s.setUserAgentString(s.getUserAgentString() + " CasandraApp/1.0");
+        s.setUserAgentString(s.getUserAgentString() + " CasandraApp/1.0.1");
 
         web.addJavascriptInterface(new Bridge(), "CasandraApp");
         web.setWebChromeClient(new WebChromeClient());
@@ -85,8 +98,22 @@ public class MainActivity extends Activity {
             }
         });
 
+        registerReceiver(screenOff, new IntentFilter(Intent.ACTION_SCREEN_OFF));
+
         if (panelUrl().isEmpty()) askUrl(true);
         else loadPanel();
+    }
+
+    /**
+     * Retira la pantalla de bloqueo si no tiene PIN/patrón. Si se queda debajo del panel,
+     * Android aplica su temporizador corto (~10 s) y apaga la pantalla aunque pidamos
+     * mantenerla encendida. Con PIN o patrón, Android lo pide: eso no se puede saltar.
+     */
+    private void dismissLockScreen() {
+        KeyguardManager km = (KeyguardManager) getSystemService(Context.KEYGUARD_SERVICE);
+        if (km == null || !km.isKeyguardLocked() || km.isKeyguardSecure()) return;
+        if (Build.VERSION.SDK_INT >= 26) km.requestDismissKeyguard(this, null);
+        else getWindow().addFlags(WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
     }
 
     private SharedPreferences prefs() {
@@ -159,7 +186,13 @@ public class MainActivity extends Activity {
         super.onResume();
         web.onResume();
         hideSystemUi();
+        dismissLockScreen();
         if (offline) loadPanel();
+        else if (screenWasOff) {
+            // Avisa a la página de que la tablet se ha vuelto a encender
+            web.evaluateJavascript("window.dispatchEvent(new Event('casandra:wake'))", null);
+        }
+        screenWasOff = false;
     }
 
     @Override
@@ -171,6 +204,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onDestroy() {
         handler.removeCallbacksAndMessages(null);
+        try { unregisterReceiver(screenOff); } catch (IllegalArgumentException ignored) { }
         web.destroy();
         super.onDestroy();
     }
@@ -184,7 +218,7 @@ public class MainActivity extends Activity {
     private class Bridge {
         @JavascriptInterface
         public String version() {
-            return "1.0";
+            return "1.0.1";
         }
 
         /** 0–1 para fijar el brillo; negativo para devolverlo al del sistema. */

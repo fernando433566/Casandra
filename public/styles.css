@@ -578,6 +578,8 @@ body[data-music-state="paused"] .disc-spin, body:not([data-music="on"]) .disc-sp
 .field.disabled { opacity: .45; pointer-events: none; }
 .segmented { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 .segmented.two { grid-template-columns: repeat(2, 1fr); }
+.segmented.six { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.segmented.six span { font-size: 19px; padding: 7px 2px; }
 .range-row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; font-size: 13.5px; }
 .range-row output { font-family: var(--hand); font-size: 24px; font-weight: 700; }
 .field input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0 0; }

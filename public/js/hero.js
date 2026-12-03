@@ -2,6 +2,7 @@
 import { $, esc, fmt } from "./core.js";
 import { phraseCtx, state, ui } from "./state.js";
 import { buildGreeting, buildPhrases, pickPhrase } from "./phrases.js";
+import { pickScene } from "./scenes.js";
 
 // ───────── escena principal y estado general ─────────
 function downServices() {
@@ -70,4 +71,22 @@ function tickClock() {
   $("today").textContent = day.charAt(0).toUpperCase() + day.slice(1);
 }
 
-export { PHRASE_EVERY, nextPhrase, renderOverview, restoreCaption, showTransient, tickClock };
+// Escena de la ilustración: se estrena una (que no haya salido) al cargar y cada vez que
+// la tablet se enciende. Con animate, la anterior se funde antes de cambiar.
+function showNewScene({ animate = false } = {}) {
+  const scene = pickScene();
+  const slot = $("scene-slot");
+  const apply = () => {
+    slot.innerHTML = scene.svg;
+    document.body.classList.toggle("hide-orb", !!scene.hideOrb);
+    ui.baseCaption = scene.captions[Math.floor(Math.random() * scene.captions.length)];
+    if (ui.captionMood === "calm") $("scene-caption").textContent = ui.baseCaption;
+    requestAnimationFrame(() => (slot.style.opacity = "")); // vuelve a mandar el CSS (Assist, música)
+  };
+  if (!animate) return apply();
+  slot.style.transition = "opacity .5s ease";
+  slot.style.opacity = "0";
+  setTimeout(apply, 520);
+}
+
+export { showNewScene, PHRASE_EVERY, nextPhrase, renderOverview, restoreCaption, showTransient, tickClock };
