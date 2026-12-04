@@ -48,7 +48,7 @@ El volumen `/var/run/docker.sock` (solo lectura) permite listar los contenedores
 
 ## Qué muestra
 
-**Escena principal.** Un saludo que cambia con el momento del día ("¿Café, Alex?", "Por fin es viernes, Alex"…). Debajo, una frase tranquila sobre lo relevante ahora: el tiempo y la previsión, la puesta de sol, el calendario, las listas de tareas, la música o los agentes. La frase reacciona a lo que pasa en casa. La ilustración tiene 9 escenas (Escritorio, Lectura, Gato, Ventana, Música, Jardín, Avión de papel, Tetera y Montañas). Cada arranque estrena una que no haya salido; cuando salen todas, vuelve a empezar. `?escena=gato` fuerza una.
+**Escena principal.** Un saludo que cambia con el momento del día ("¿Café, Alex?", "Por fin es viernes, Alex"…). Debajo, una frase tranquila sobre lo relevante ahora: el tiempo y la previsión, la puesta de sol, el calendario, las listas de tareas, la música o los agentes. La frase reacciona a lo que pasa en casa. La ilustración tiene 105 escenas animadas: rincones de casa (velas, pecera, piano, lavadora…), exterior (molino, bici, caracol, nieve, acampada…) y cielo y mar (faro, velero, globo, aurora, medusas…). Cada arranque, y cada vez que la tablet se enciende, estrena una que no haya salido; cuando salen todas, vuelve a empezar. `?escena=faro` fuerza una.
 
 **Assist.** Funciona con cualquier satélite (`assist_satellite.*`) y con Assist por texto desde la app de HA. Mientras un satélite escucha, la escena se cambia por una onda de sonido que se mueve como si recibiera la voz: al pensar se calma y al responder late. La respuesta aparece bajo el saludo y se va unos segundos después.
 
@@ -91,12 +91,17 @@ server/                         Node 22, sin dependencias
 
 public/
 ├─ index.html · styles.css      estructura y estilos (paletas, escenas, tarjetas)
+├─ scenes.css                   movimientos de la biblioteca de escenas
 └─ js/
    ├─ main.js                   arranque, carga de datos y tiempo real
    ├─ core.js · state.js        utilidades y estado compartido
    ├─ cards/                    una tarjeta por archivo (home, models, agents, machine)
    ├─ hero.js                   saludo, frases y leyenda de la escena
-   ├─ scenes.js · phrases.js    escenas ilustradas y frases (fáciles de ampliar)
+   ├─ scenes.js · phrases.js    elección de escena y frases (fáciles de ampliar)
+   ├─ scenes/                   biblioteca de escenas
+   │  ├─ kit.js                 piezas básicas: mancha, trazo con bucles, formas
+   │  ├─ props-casa.js · props-fuera.js   objetos con su movimiento
+   │  └─ clasicas.js · casa.js · fuera.js · cielo.js   catálogos de escenas
    ├─ assist.js · music.js      onda de escucha y tocadiscos
    └─ theme.js · settings-panel.js   paletas según la hora y panel de ajustes
 
@@ -104,7 +109,7 @@ android/                        app WebView para tablets
 ```
 
 **Para ampliar:**
-- **Nueva escena:** un objeto más en `SCENES` de `public/js/scenes.js`.
+- **Nueva escena:** un `scene({...})` más en el catálogo de `public/js/scenes/` que toque, combinando objetos de `props-*.js`. Los movimientos están en `public/scenes.css`.
 - **Nuevas frases:** en `public/js/phrases.js`.
 - **Nuevo servicio:** un archivo en `server/sources/`, su ruta en `server/index.mjs` y una tarjeta en `public/js/cards/`.
 

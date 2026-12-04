@@ -1,0 +1,181 @@
+// Casandra — escenas de cielo, mar y noche.
+import { scene, scribble, p, g, circle, wavy, GRASS } from "./kit.js";
+import {
+  cloud, rainCloud, sun, moon, stars, birds, shootingStar, rainbow, balloon, kite, lantern, planet, constellation,
+  aurora, hills, pine, palm, sea, waves, sailboat, paperBoat, lighthouse, jumpingFish, seaweed, jelly, fish,
+  bubbles, sandcastle, island, skyline, bridge, bigWave, globe, telescope, snowfall, ripples,
+} from "./props-fuera.js";
+import { books } from "./props-casa.js";
+
+export default [
+  scene({
+    id: "velero", name: "Velero",
+    captions: ["Navegando", "Viento a favor", "Mar en calma"],
+    blob: [260, 150],
+    ink: [sea(226), sailboat(250, 236), birds(140, 80), birds(170, 66, "bob d2"), waves(60, 200, 246), waves(320, 470, 250, "slide l3"), scribble(330, 130, 460, 100, 2, { size: 0.6 })],
+  }),
+  scene({
+    id: "faro", name: "Faro",
+    captions: ["Luz en la costa", "Guiando barcos", "Noche junto al mar"],
+    blob: [220, 150],
+    ink: [sea(232), lighthouse(160, 240), p("fill", "M90,262 C110,230 210,230 230,262 Z"), waves(260, 480, 248), sailboat(400, 240, 0.6), stars([[300, 50, 5], [380, 40, 4], [250, 30, 4]])],
+  }),
+  scene({
+    id: "globo", name: "Globo",
+    captions: ["Subiendo despacio", "Vistas desde arriba", "Flotando"],
+    blob: [260, 140],
+    ink: [hills(0), balloon(240, 110), balloon(380, 160, "d2", 0.55), cloud(120, 70), cloud(350, 60, "drift d2", true), scribble(60, 220, 180, 230, 2, { size: 0.5 })],
+  }),
+  scene({
+    id: "nubes", name: "Nubes",
+    captions: ["Nubes de paso", "Mirando el cielo", "Formas en las nubes"],
+    blob: [260, 140],
+    ink: [cloud(150, 100, "drift", true), cloud(330, 70, "drift d2", true), cloud(260, 170, "drift d3", true), cloud(420, 150), cloud(90, 190), scribble(80, 250, 440, 250, 3, { size: 0.6, flat: 0.4 })],
+  }),
+  scene({
+    id: "sol", name: "Sol",
+    captions: ["Hace sol", "Un día luminoso", "Buen tiempo"],
+    blob: [260, 130],
+    ink: [sun(260, 110, 34), hills(1), birds(120, 70), birds(380, 60, "bob d2"), scribble(80, 180, 180, 130, 1, { size: 0.9 })],
+    hideOrb: true,
+  }),
+  scene({
+    id: "luna", name: "Luna",
+    captions: ["Luna en el cielo", "Noche tranquila", "Brillan las estrellas"],
+    blob: [260, 140],
+    ink: [moon(260, 120, 46), stars([[100, 60], [160, 140, 5], [380, 70, 7], [420, 160, 5], [340, 200, 4], [140, 210, 4], [460, 90, 4]]), cloud(330, 170, "drift d2", true), scribble(80, 250, 440, 250, 3, { size: 0.5, flat: 0.4 })],
+    hideOrb: true,
+  }),
+  scene({
+    id: "chaparron", name: "Chaparrón",
+    captions: ["Cae un buen chaparrón", "Lluvia para las plantas", "Huele a tierra mojada"],
+    blob: [260, 150],
+    ink: [rainCloud(180, 80, 5), rainCloud(340, 70, 6), ripples(170, 254, 20), ripples(300, 256, 26), ripples(400, 252, 16), scribble(70, 200, 150, 160, 1), GRASS],
+  }),
+  scene({
+    id: "arcoiris", name: "Arcoíris",
+    captions: ["Sale el arcoíris", "Después de la lluvia", "Colores en el cielo"],
+    blob: [260, 170],
+    ink: [rainbow(260, 230, 140), cloud(130, 220, "drift", true), cloud(390, 226, "drift d2", true), scribble(200, 80, 320, 80, 2, { size: 0.5 })],
+  }),
+  scene({
+    id: "telescopio", name: "Telescopio",
+    captions: ["Mirando las estrellas", "¿Has visto eso?", "Pide un deseo"],
+    blob: [220, 150],
+    ink: [telescope(220), stars([[340, 60, 6], [300, 120, 4], [380, 150, 5], [140, 70, 5]]), shootingStar(420, 140), books(370), scribble(60, 230, 140, 180, 1), GRASS],
+  }),
+  scene({
+    id: "farolillos", name: "Farolillos",
+    captions: ["Farolillos al cielo", "Deseos que suben", "Noche de luces"],
+    blob: [260, 150],
+    ink: [lantern(150, 240), lantern(230, 220, "l2"), lantern(300, 250, "l4"), lantern(380, 230, "l6"), lantern(270, 200, "l3"), stars([[90, 60, 5], [420, 50, 5], [470, 140, 4]]), hills(1)],
+  }),
+  scene({
+    id: "fondo-marino", name: "Fondo marino",
+    captions: ["Bajo el mar", "Burbujas y algas", "Nadando tranquilo"],
+    blob: [260, 150],
+    ink: [seaweed(120), seaweed(150, 262, 80), seaweed(380, 262, 130), seaweed(410, 262, 90), fish(250, 140), fish(300, 190, "swim l3"), bubbles([[200, 120], [220, 160, 4], [330, 100, 6], [350, 150, 3]]), p("fill-soft", "M40,262 C140,244 380,244 480,262 Z")],
+  }),
+  scene({
+    id: "medusas", name: "Medusas",
+    captions: ["Flotando", "A la deriva", "Ligeras como el agua"],
+    blob: [260, 150],
+    ink: [jelly(200, 110), jelly(320, 150, "l3"), jelly(260, 200, "l5"), bubbles([[150, 180], [400, 130, 4], [380, 200, 6]]), seaweed(90, 262, 70), seaweed(440, 262, 90), scribble(140, 70, 380, 60, 3, { size: 0.5, flat: 0.5 })],
+  }),
+  scene({
+    id: "playa", name: "Playa",
+    captions: ["Castillos de arena", "Un día de playa", "Las olas van y vienen"],
+    blob: [260, 150],
+    ink: [sea(236), p("fill", "M0,268 C100,240 300,236 400,262 L400,270 H0 Z"), sandcastle(200, 252), sun(420, 80, 22), waves(300, 500, 248), scribble(60, 140, 160, 90, 1)],
+    hideOrb: true,
+  }),
+  scene({
+    id: "isla", name: "Isla",
+    captions: ["Una isla pequeña", "Lejos de todo", "Mar y palmera"],
+    blob: [260, 150],
+    ink: [sea(236), island(260, 240), palm(250, 228), waves(40, 180, 250), waves(340, 500, 252, "slide l3"), birds(380, 70), scribble(60, 140, 160, 90, 1)],
+  }),
+  scene({
+    id: "ciudad", name: "Ciudad",
+    captions: ["La ciudad se ilumina", "Ventanas encendidas", "Noche en la ciudad"],
+    blob: [260, 140],
+    ink: [skyline(252), stars([[80, 60, 5], [200, 50, 4], [330, 40, 5]]), p("thin", "M20,254 H500")],
+  }),
+  scene({
+    id: "puente", name: "Puente",
+    captions: ["Cruzando el puente", "El río sigue su curso", "Agua que pasa"],
+    blob: [260, 150],
+    ink: [p("fill-soft", "M0,270 C40,236 480,236 520,270 Z"), bridge(200), paperBoat(330, 252), waves(60, 200, 256), cloud(140, 80), cloud(380, 90, "drift d2", true)],
+  }),
+  scene({
+    id: "orbita", name: "Órbita",
+    captions: ["Dando vueltas", "Lejos, muy lejos", "Viaje espacial"],
+    blob: [260, 150],
+    ink: [planet(260, 150), stars([[80, 60], [140, 220, 5], [400, 60, 5], [440, 210, 6], [330, 250, 4], [180, 40, 4]]), scribble(60, 140, 140, 100, 1)],
+  }),
+  scene({
+    id: "constelacion", name: "Constelación",
+    captions: ["Uniendo estrellas", "Dibujos en el cielo", "La noche habla"],
+    blob: [260, 150],
+    ink: [constellation([[120, 200], [170, 140], [240, 150], [290, 90], [360, 110], [400, 60]]), stars([[80, 80, 4], [440, 200, 4], [330, 220, 4]]), hills(1)],
+  }),
+  scene({
+    id: "aurora", name: "Aurora",
+    captions: ["Luces del norte", "El cielo baila", "Noche mágica"],
+    blob: [260, 150],
+    ink: [aurora(90), stars([[100, 40, 4], [300, 30, 4], [440, 50, 4]]), pine(110, 262, 0.7), pine(160, 262, 0.9, "sway d2"), pine(380, 262, 0.8, "sway d3"), pine(430, 262, 0.6), hills(1)],
+    hideOrb: true,
+  }),
+  scene({
+    id: "burbujas", name: "Burbujas",
+    captions: ["Pompas de jabón", "Volando ligeras", "Plop"],
+    blob: [260, 150],
+    ink: [p("thin", "M120,252 L180,170"), p("thin", circle(190, 156, 16)),
+      ...[[200, 150, 14], [210, 160, 10], [190, 150, 18], [205, 145, 8], [195, 158, 12]].map(([x, y, r], i) => p(`thin soap l${i + 1}`, circle(x, y, r))),
+      scribble(320, 240, 460, 230, 2, { size: 0.6 }), GRASS],
+  }),
+  scene({
+    id: "copos", name: "Copos",
+    captions: ["Copos de nieve", "Cada uno es distinto", "Silencio blanco"],
+    blob: [260, 150],
+    ink: [snowfall([[80, 40], [140, 90], [200, 30], [250, 110], [300, 60], [360, 100], [420, 40], [470, 120], [110, 160], [330, 150]]),
+      g("spin slow", p("thin", "M260,110 v60 M234,125 l52,30 M234,155 l52,-30 M252,116 l8,8 l8,-8 M252,164 l8,-8 l8,8")), hills(1)],
+  }),
+  scene({
+    id: "ola", name: "Ola",
+    captions: ["Rompe la ola", "Espuma blanca", "El mar respira"],
+    blob: [280, 150],
+    ink: [bigWave, bubbles([[330, 170, 4], [350, 180, 5], [300, 190, 3]]), birds(140, 70), birds(170, 56, "bob d2"), scribble(80, 170, 180, 120, 1, { size: 0.8 })],
+  }),
+  scene({
+    id: "salto", name: "Salto",
+    captions: ["¡Splash!", "Saltando en el lago", "Algo se mueve en el agua"],
+    blob: [260, 150],
+    ink: [p("fill-soft", "M40,250 C40,226 480,226 480,250 C480,268 40,268 40,250 Z"), jumpingFish(260, 236), pine(70, 230, 0.6), pine(450, 230, 0.7, "sway d2"), scribble(140, 90, 380, 80, 3, { size: 0.5, flat: 0.5 })],
+  }),
+  scene({
+    id: "globo-terraqueo", name: "Globo terráqueo",
+    captions: ["Dando la vuelta al mundo", "¿A dónde vamos?", "Soñando viajes"],
+    blob: [250, 150],
+    ink: [globe(250), books(380), scribble(70, 220, 170, 150, 1, { size: 1.1 }), p("thin", "M30,252 C150,248 330,256 490,250")],
+  }),
+  scene({
+    id: "nieve-noche", name: "Nieve de noche",
+    captions: ["Nieva en silencio", "Noche blanca", "Todo en calma"],
+    blob: [260, 150],
+    ink: [moon(400, 70, 22), pine(160, 254, 1.1), pine(250, 254, 0.8, "sway d2"), pine(330, 254, 1, "sway d3"), snowfall([[60, 60], [130, 40], [220, 70], [300, 30], [360, 140], [460, 150], [90, 150]]), GRASS],
+    hideOrb: true,
+  }),
+  scene({
+    id: "gaviotas", name: "Gaviotas",
+    captions: ["Gaviotas en el puerto", "Brisa marina", "Mar abierto"],
+    blob: [260, 140],
+    ink: [sea(220), birds(140, 100), birds(180, 80, "bob d2"), birds(320, 90, "bob d3"), birds(360, 120), paperBoat(160, 240), sailboat(370, 236, 0.7), waves(40, 500, 248), scribble(200, 160, 330, 150, 2, { size: 0.5 })],
+  }),
+  scene({
+    id: "cometas", name: "Cometas",
+    captions: ["Dos cometas", "Bailan en el aire", "Tarde de viento"],
+    blob: [260, 140],
+    ink: [hills(0), kite(180, 90, 60, 160), kite(340, 70, -40, 180, "d2"), cloud(420, 140), scribble(60, 200, 140, 160, 1, { size: 0.8 })],
+  }),
+];

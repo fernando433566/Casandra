@@ -1,0 +1,217 @@
+// Casandra — escenas de exterior: jardín, campo, bosque y estaciones.
+import { scene, scribble, p, g, circle, wavy, GRASS } from "./kit.js";
+import { plant } from "./props-casa.js";
+import {
+  cloud, rainCloud, sun, moon, stars, birds, hills, tree, pine, palm, flower, sprout, grass, mushroom, cactus,
+  house, windmill, pinwheel, bicycle, tent, campfire, butterfly, bee, snail, turtle, rabbit, dandelion,
+  swingSeat, hammock, snowman, snowfall, rain, leaves, umbrella, ripples, train, kite, nest, wire, frog, paperBoat,
+} from "./props-fuera.js";
+
+const BENCH = `${p("fill", "M300,222 H420 V230 H300 Z")}${p("fill", "M300,200 H420 V208 H300 Z")}${p("thin", "M310,230 V252 M410,230 V252 M312,208 V222 M408,208 V222")}`;
+
+export default [
+  scene({
+    id: "arbol", name: "Árbol",
+    captions: ["A la sombra", "Las hojas se mueven", "Un banco y un árbol"],
+    blob: [240, 140],
+    ink: [tree(200), BENCH, scribble(80, 200, 140, 120, 1, { size: 1.2 }), GRASS],
+  }),
+  scene({
+    id: "bosque", name: "Bosque",
+    captions: ["Paseo por el bosque", "Entre pinos", "Aire limpio"],
+    blob: [260, 140],
+    ink: [pine(140, 254, 0.9), pine(220, 254, 1.2, "sway d2"), pine(320, 254, 1, "sway d3"), pine(400, 254, 0.8), birds(250, 60), birds(290, 44, "bob d2"), scribble(60, 240, 470, 240, 4, { size: 0.6, flat: 0.4 }), GRASS],
+  }),
+  scene({
+    id: "casita", name: "Casita",
+    captions: ["Hogar, dulce hogar", "La chimenea encendida", "Alguien está en casa"],
+    blob: [250, 150],
+    ink: [house(240), tree(390, 254, 0.8, false), scribble(60, 240, 170, 200, 1), GRASS],
+  }),
+  scene({
+    id: "molino", name: "Molino",
+    captions: ["Sopla el viento", "Dando vueltas", "Campo abierto"],
+    blob: [250, 150],
+    ink: [hills(0), windmill(250, 246), cloud(130, 80), cloud(380, 110, "drift d2", true), scribble(300, 230, 460, 220, 2, { size: 0.7 })],
+  }),
+  scene({
+    id: "molinillo", name: "Molinillo",
+    captions: ["Un soplo de aire", "Gira que gira", "Juegos de viento"],
+    blob: [260, 150],
+    ink: [pinwheel(250), flower(160, 252, 50), flower(340, 252, 40, "l2"), flower(380, 252, 60, "l4"), scribble(80, 150, 200, 110, 2, { size: 0.8 }), GRASS],
+  }),
+  scene({
+    id: "bici", name: "Bici",
+    captions: ["De paseo", "Pedaleando sin prisa", "Rumbo a ninguna parte"],
+    blob: [260, 150],
+    ink: [bicycle(260), g("slide", p("faint", "M80,262 h40 M160,264 h60 M360,262 h50")), cloud(160, 80), cloud(380, 70, "drift d2", true), scribble(60, 200, 190, 220, 2, { size: 0.6 }), GRASS],
+  }),
+  scene({
+    id: "mariposa", name: "Mariposa",
+    captions: ["Revoloteando", "De flor en flor", "Primavera"],
+    blob: [260, 140],
+    ink: [flower(170, 252, 70), flower(260, 252, 50, "l2"), flower(350, 252, 80, "l4"),
+      butterfly("M120,120 C180,60 240,160 300,100 C360,40 420,130 360,170 C300,210 200,180 120,120 Z", 18),
+      scribble(380, 240, 470, 200, 1), GRASS],
+  }),
+  scene({
+    id: "abeja", name: "Abeja",
+    captions: ["Zumbando", "Buscando néctar", "Trabajo dulce"],
+    blob: [260, 150],
+    ink: [flower(260, 252, 90), flower(180, 252, 50, "l3"), bee("M260,140 C330,60 400,140 330,180 C280,210 200,200 190,150 C180,90 230,70 260,140 Z", 9),
+      scribble(330, 240, 450, 220, 1), GRASS],
+  }),
+  scene({
+    id: "caracol", name: "Caracol",
+    captions: ["Sin ninguna prisa", "Poco a poco se llega", "Paso lento"],
+    blob: [260, 150],
+    ink: [snail(190), mushroom(380), mushroom(420, 252, 0.7), scribble(80, 160, 260, 130, 2, { size: 0.8 }), grass(120), GRASS],
+  }),
+  scene({
+    id: "tortuga", name: "Tortuga",
+    captions: ["Despacito", "Con calma", "Paso a paso"],
+    blob: [260, 150],
+    ink: [turtle(200), grass(110), grass(400), sun(400, 70, 18), scribble(260, 170, 420, 140, 2, { size: 0.7 }), GRASS],
+    hideOrb: true,
+  }),
+  scene({
+    id: "conejo", name: "Conejo",
+    captions: ["Saltito a saltito", "Brincando", "Buscando zanahorias"],
+    blob: [250, 150],
+    ink: [rabbit(240), sprout(340), sprout(380, 252, "l3"), sprout(420, 252, "l5"), grass(130), scribble(80, 160, 200, 110, 1), GRASS],
+  }),
+  scene({
+    id: "diente-leon", name: "Diente de león",
+    captions: ["Pide un deseo", "Semillas al viento", "Volando lejos"],
+    blob: [250, 150],
+    ink: [dandelion(200), grass(140), grass(280), scribble(240, 200, 450, 180, 3, { size: 0.6, flat: 0.5 }), GRASS],
+  }),
+  scene({
+    id: "columpio", name: "Columpio",
+    captions: ["Ir y venir", "Columpiándose", "Arriba y abajo"],
+    blob: [260, 150],
+    ink: [p("fill-soft", "M40,70 C14,40 50,2 100,14 C150,0 196,30 172,64 C150,86 62,92 40,70 Z"), p("thick", "M100,254 C96,180 104,110 100,60"), swingSeat(190, 60), scribble(300, 230, 450, 200, 2, { size: 0.7 }), GRASS],
+  }),
+  scene({
+    id: "hamaca", name: "Hamaca",
+    captions: ["Balanceándose", "Siesta al aire libre", "A la sombra"],
+    blob: [260, 150],
+    ink: [hammock(260), birds(220, 70), birds(250, 58, "bob d2"), scribble(80, 120, 180, 80, 1), GRASS],
+  }),
+  scene({
+    id: "cactus", name: "Cactus",
+    captions: ["Sol y calma", "Poca agua, mucha paciencia", "Floreciendo"],
+    blob: [260, 150],
+    ink: [cactus(220), cactus(340, 252, 0.75), sun(420, 70), scribble(80, 200, 160, 140, 1), GRASS],
+    hideOrb: true,
+  }),
+  scene({
+    id: "acampada", name: "Acampada",
+    captions: ["Noche de acampada", "Bajo las estrellas", "Historias junto al fuego"],
+    blob: [260, 150],
+    ink: [tent(190), campfire(330), stars([[90, 60], [400, 50, 5], [300, 80, 4], [140, 110, 4]]), moon(450, 60, 18), scribble(390, 230, 470, 200, 1), GRASS],
+    hideOrb: true,
+  }),
+  scene({
+    id: "hoguera", name: "Hoguera",
+    captions: ["Al calor del fuego", "Crepita la leña", "Calentito"],
+    blob: [260, 160],
+    ink: [campfire(260), p("fill", "M150,252 C150,236 200,236 200,252 Z M320,252 C320,236 370,236 370,252 Z"), p("thin", "M350,236 L400,180"), p("fill-card", circle(402, 176, 6)), scribble(100, 140, 230, 90, 2, { size: 0.8 }), GRASS],
+  }),
+  scene({
+    id: "cometa", name: "Cometa",
+    captions: ["Volando la cometa", "Hace buen viento", "Más alto"],
+    blob: [250, 140],
+    ink: [hills(1), kite(320, 80), cloud(160, 70), scribble(80, 200, 200, 170, 2, { size: 0.6 })],
+  }),
+  scene({
+    id: "paraguas", name: "Paraguas",
+    captions: ["Lloviendo", "Bajo el paraguas", "Gotas y charcos"],
+    blob: [260, 150],
+    ink: [rainCloud(150, 60, 4), rainCloud(380, 50, 5), umbrella(260), ripples(180, 254, 22), ripples(360, 256, 18), scribble(80, 240, 160, 200, 1, { size: 0.9 }), GRASS],
+  }),
+  scene({
+    id: "charco", name: "Barquito",
+    captions: ["Navegando un charco", "Después de la lluvia", "Barquito de papel"],
+    blob: [260, 160],
+    ink: [p("fill-soft", "M120,250 C120,230 400,230 400,250 C400,266 120,266 120,250 Z"), paperBoat(260, 248), ripples(200, 252, 16), rain([[150, 80], [200, 110], [300, 90], [360, 120], [250, 60], [410, 80]]), cloud(250, 50, "drift", true), GRASS],
+  }),
+  scene({
+    id: "tren", name: "Tren",
+    captions: ["Pasa el tren", "Viaje tranquilo", "Chu, chu"],
+    blob: [260, 140],
+    ink: [hills(2), p("thin", "M0,242 H520"), p("faint", wavy(0, 520, 250, 1, 14)), train(-120, 240), cloud(140, 70), cloud(360, 60, "drift d2", true)],
+  }),
+  scene({
+    id: "brotes", name: "Brotes",
+    captions: ["Algo está naciendo", "Brotes nuevos", "Crece el huerto"],
+    blob: [260, 160],
+    ink: [p("fill-soft", "M80,262 C80,240 440,240 440,262 Z"), sprout(140, 244), sprout(200, 244, "l2"), sprout(260, 244, "l4"), sprout(320, 244, "l1"), sprout(380, 244, "l5"),
+      rainCloud(260, 70, 6), scribble(80, 180, 160, 120, 1)],
+  }),
+  scene({
+    id: "flores", name: "Flores",
+    captions: ["Floreciendo", "Un ramo de colores", "Huele a primavera"],
+    blob: [260, 150],
+    ink: [flower(140, 252, 60), flower(190, 252, 90, "l1"), flower(240, 252, 70, "l3"), flower(290, 252, 100, "l5"), flower(340, 252, 66, "l2"), flower(390, 252, 84, "l4"), scribble(80, 120, 200, 70, 2, { size: 0.7 }), GRASS],
+  }),
+  scene({
+    id: "nieve", name: "Nieve",
+    captions: ["Está nevando", "Todo blanco", "Copos lentos"],
+    blob: [260, 150],
+    ink: [pine(140, 254, 1), pine(380, 254, 0.8, "sway d2"), snowman(260), snowfall([[60, 40], [120, 70], [200, 30], [300, 50], [360, 90], [440, 40], [470, 110], [90, 140]]), GRASS],
+  }),
+  scene({
+    id: "otono", name: "Otoño",
+    captions: ["Caen las hojas", "Tarde de otoño", "Crujen las hojas"],
+    blob: [250, 140],
+    ink: [tree(220, 254, 1.1), leaves([[120, 60], [300, 40], [380, 80], [180, 30], [420, 50], [340, 120]]), p("thin", "M360,254 L420,150 M410,160 l-16,-8 M414,152 l-8,-16 M418,154 l4,-18"), scribble(60, 230, 140, 180, 1), GRASS],
+  }),
+  scene({
+    id: "viento", name: "Viento",
+    captions: ["Hace viento", "Todo se mueve", "Ráfagas suaves"],
+    blob: [260, 140],
+    ink: [g("", p("wind", "M40,100 C120,90 200,110 260,96 C300,86 300,60 280,62 C260,64 268,90 300,92 C360,96 420,80 480,90", `pathLength="1"`)),
+      g("", p("wind w2", "M60,170 C140,160 220,176 300,166 C360,158 420,170 470,160", `pathLength="1"`)),
+      leaves([[120, 90], [220, 140], [340, 70], [400, 150]]), grass(120), grass(300), grass(420), GRASS],
+  }),
+  scene({
+    id: "cable", name: "Pajaritos",
+    captions: ["Charlando en el cable", "Pajaritos al sol", "Un rato de descanso"],
+    blob: [260, 160],
+    ink: [wire(110), scribble(120, 230, 400, 230, 3, { size: 0.7, flat: 0.5 }), GRASS],
+    hideOrb: true,
+  }),
+  scene({
+    id: "nido", name: "Nido",
+    captions: ["Hay alguien en el nido", "Pío, pío", "Casa en el árbol"],
+    blob: [260, 150],
+    ink: [p("thick", "M60,190 C160,180 260,196 400,180 M300,188 L360,150 M200,186 L170,150"), p("fill-soft", "M360,150 c10,-14 26,-10 28,2 c-10,10 -22,10 -28,-2 z M170,150 c-10,-14 -26,-8 -26,4 c8,8 20,8 26,-4 z"), nest(260, 186), scribble(120, 250, 400, 240, 3, { size: 0.6, flat: 0.5 })],
+  }),
+  scene({
+    id: "estanque", name: "Estanque",
+    captions: ["Croac", "Saltando de hoja en hoja", "Junto al agua"],
+    blob: [260, 150],
+    ink: [p("fill-soft", "M60,250 C60,214 460,214 460,250 C460,270 60,270 60,250 Z"), frog(180, 238, 340, 240), grass(70), grass(450), scribble(100, 140, 200, 90, 1)],
+  }),
+  scene({
+    id: "palmera", name: "Palmera",
+    captions: ["Huele a vacaciones", "A la sombra de la palmera", "Brisa del mar"],
+    blob: [260, 150],
+    ink: [palm(220), sun(410, 80, 20), p("fill", "M100,262 C160,236 340,236 420,262 Z"), scribble(290, 200, 440, 170, 2, { size: 0.7 })],
+    hideOrb: true,
+  }),
+  scene({
+    id: "setas", name: "Setas",
+    captions: ["Después de la lluvia", "Setas en el bosque", "Tierra húmeda"],
+    blob: [260, 150],
+    ink: [mushroom(200, 252, 1.3), mushroom(270), mushroom(320, 252, 0.8), rain([[150, 70], [210, 50], [280, 80], [360, 60], [400, 100]]), scribble(360, 230, 460, 190, 1), GRASS],
+  }),
+  scene({
+    id: "maceta-sol", name: "Maceta al sol",
+    captions: ["Tomando el sol", "Crece despacio", "Verde que te quiero"],
+    blob: [250, 150],
+    ink: [plant(250, 250, 1.6), sun(400, 80, 20), scribble(80, 220, 180, 160, 1), GRASS],
+    hideOrb: true,
+  }),
+];
